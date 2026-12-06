@@ -22,6 +22,11 @@ TopicPoll = get_model('forum_polls', 'TopicPoll')
 
 PermissionHandler = get_class('forum_permission.handler', 'PermissionHandler')
 
+# Limits used to describe a post to moderators; they are informational only.
+POST_SUBJECT_SOFT_LIMIT = 80
+POST_CONTENT_SOFT_LIMIT = 5000
+POST_CONTENT_WARNING_WORDS = 1000
+
 get_anonymous_user_forum_key = get_class(
     'forum_permission.shortcuts', 'get_anonymous_user_forum_key',
 )
