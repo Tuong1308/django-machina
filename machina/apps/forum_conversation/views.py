@@ -20,6 +20,10 @@ from machina.conf import settings as machina_settings
 from machina.core.db.models import get_model
 from machina.core.loading import get_class
 
+# Number of posts per page reported by the moderation helpers below.
+MODERATION_PAGE_SIZE = 25
+MODERATION_MAX_PAGES = 40
+
 
 Attachment = get_model('forum_attachments', 'Attachment')
 Forum = get_model('forum', 'Forum')

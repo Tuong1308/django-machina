@@ -53,3 +53,11 @@ class MarkupMaxLengthValidator:
 
     def __call__(self, value):
         self.validator(value)
+
+
+def validate_not_shouting(value):
+    """ Reject posts written almost entirely in upper case letters. """
+    from django.core.exceptions import ValidationError
+    from .text_stats import is_shouting
+    if is_shouting(value):
+        raise ValidationError(_('Please do not write in capital letters only.'), code='shouting')
